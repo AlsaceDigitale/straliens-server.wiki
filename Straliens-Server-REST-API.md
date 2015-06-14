@@ -1,7 +1,7 @@
 # Avant de commencer
 
 ## Remarques
- - Tous les endpoints sont préfixés par `/api`. AInsi, quand il est noté `/users/:id`, il faut lire `/api/users/:id`.
+ - Tous les endpoints sont préfixés par `/api`. Ainsi, quand il est noté `/users/:id`, il faut lire `/api/users/:id`.
  - Le format attendu dans les payloads pour les requêtes POST, PUT, etc, est le classique `x-www-form-urlencoded`.
 
 ## Sections
