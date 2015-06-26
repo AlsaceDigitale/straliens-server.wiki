@@ -29,6 +29,12 @@ Format : tableau simple d'utilisateurs, formatés comme en GET.
 ### POST /users
 Crée un utilisateur.
 
+**Payload :**
+ - `nickname` : entre 3 et 25 caractères
+ - `email` : entre 3 et 25 caractères
+ - `password` : en clair
+ - `teamId` : optionnel, ID de l'équipe
+
 **Réponse :**
  - Header `Location` contenant l'URL de lecture de la ressource.
 ```text
