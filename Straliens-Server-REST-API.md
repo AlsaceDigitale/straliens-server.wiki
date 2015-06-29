@@ -11,6 +11,32 @@ Par exemple, un utilisateur possède un champ `teamId`. Le corps de l'équipe en
 
 Notez que les sections peuvent être également demandés sur des requêtes autres que GET. Par exemple, il est tout à fait possible d'utiliser `?sections=team` sur un `user` en POST, pour obtenir immédiatement les informations sur l'équipe.
 
+## Erreurs
+Les erreurs sont toujours formatées selon un format fixe et prévisible. Le statut HTTP est défini au mieux, les requêtes fructueuses étant dans la plage 2xx et les erreurs étant dans la plage 4xx.
+
+Pour plus de détails concernant l'erreur, la payload embarque un objet JSON avec les propriétés suivantes :
+ - `success` positionné à `false`
+ - `status` : un rappel du code d'erreur HTTP
+ - `type` : type de l'erreur, par ex. `NotFoundError` ou `ValidationError`.
+ - `message` : le message principal attaché à l'erreur, en langage humain (phrase en anglais)
+ - Des champs optionnels qui peuvent être ajoutés par le service renvoyant l'erreur. Par exemple, une `ValidationError` pour la validation d'un formulaire contiendra aussi un champ `fields` contenant une liste des champs qui n'ont pas passé la validation.
+
+**Exemple :**
+```json
+{
+  "success": false,
+  "status": 400,
+  "type": "ValidationError",
+  "message": "The form has erroneous fields!",
+  "fields": [
+    {
+      "path": "nickname",
+      "message": "nickname cannot be null"
+    }
+  ]
+}
+```
+
 
 # Endpoints
 
