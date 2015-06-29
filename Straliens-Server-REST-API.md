@@ -40,6 +40,22 @@ Pour plus de détails concernant l'erreur, la payload embarque un objet JSON ave
 
 # Endpoints
 
+## Services
+
+### POST /services/login
+**Payload :**
+ - `nickname` : `nickname` de l'utilisateur, ou au choix, son `email`
+ - `password` : mot de passe
+
+**Réponse :**
+```json
+{
+  "success": true,
+  "message": "User authenticated"
+}
+```
+
+
 ## Users
 **Sections :**
  - `team` : l'équipe dont l'utilisateur fait part.
