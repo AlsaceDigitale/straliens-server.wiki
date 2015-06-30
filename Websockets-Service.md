@@ -47,7 +47,7 @@ User.findById 1
         return unless user
         ws.sendToUsers user, 'subject:verb', 'my', ['datas']
 # par ID d'utilisateur directement
-ws.sendToUser id: userId, 'subject:verb', 'my', ['datas']
+ws.sendToUsers id: userId, 'subject:verb', 'my', ['datas']
 ```
 
 ##### **`.sendToUserTeam user, action, datas...`**
