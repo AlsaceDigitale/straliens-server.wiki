@@ -76,7 +76,7 @@ C'est l'événement que vous devriez utiliser quand vous voulez communiquer avec
 
 Jusque là, nous avons vu comment envoyer des messages au client. Mais comment écouter des événements pour que le client puisse vous envoyer des "ordres" ? Avec la documentation ci-dessus, vous savez déjà le faire.
 
-```json
+```coffee
 ws.on 'connection.authenticated', (socket) ->
     socket.on 'client:action', (some, client, data) ->
         socket.emit 'server:answer', 'Hello, thank you for sending us your datas'
