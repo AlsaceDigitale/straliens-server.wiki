@@ -71,3 +71,13 @@ C'est l'événement `connection` de Socket.IO, fourni tel quel. Le callback pren
 
 ##### **`ws.on 'connection.authenticated', (socket) ->`**
 C'est l'événement que vous devriez utiliser quand vous voulez communiquer avec des connexions de clients normaux et authentifiés. Le callback prend un argument `socket` qui est une connexion Socket.IO classique où l'on peut utiliser `.on` ou `.emit`.
+
+## Recevoir des ordres
+
+Jusque là, nous avons vu comment envoyer des messages au client. Mais comment écouter des événements pour que le client puisse vous envoyer des "ordres" ? Avec la documentation ci-dessus, vous savez déjà le faire.
+
+```json
+ws.on 'connection.authenticated', (socket) ->
+    socket.on 'client:action', (some, client, data) ->
+        socket.emit 'server:answer', 'Hello, thank you for sending us your datas'
+```
