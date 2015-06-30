@@ -36,6 +36,20 @@ User.findById 1
 ws.sendToUser id: userId, 'subject:verb', 'my', ['datas']
 ```
 
+##### **`.sendToUsers sender, action, datas...`**
+Envoie un message à tout les utilisateurs, sur toutes ses connexions (onglets, périphériques...) excepté l'envoyeur.
+
+```coffee
+# avec un object sequelize
+User = require '../models/user'
+User.findById 1
+    .then (user) ->
+        return unless user
+        ws.sendToUsers user, 'subject:verb', 'my', ['datas']
+# par ID d'utilisateur directement
+ws.sendToUser id: userId, 'subject:verb', 'my', ['datas']
+```
+
 ##### **`.sendToUserTeam user, action, datas...`**
 Envoie un message à toutes les connexions des membres d'une équipe, en spécifiant un utilisateur.
 
