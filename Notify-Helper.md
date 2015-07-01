@@ -25,3 +25,11 @@ Un `require '../websockets/notify'` vous renvoie une fonction, que vous n'avez p
  - Quand `receiver` est une team, la méthode du service WebSockets utilisée est `sendToTeam`.
  - Quand `receiver` est un user, la méthode du service WebSockets utilisée est `sendToUser`.
  - Quand `receiver` est un user **et** que `options` comprend une clé `teamify` positionnée à `true`, alors tous les membres de l'équipe de `receiver` recevront la notification. La méthode du service WebSockets utilisée est `sendToUser`.
+
+   **Exemple :**
+   ```coffee
+   User.findById(1).then (user) ->
+       return unless user
+       notify user, 'A message that the team can see', teamify: yes, additionalData: 'other_data'
+       # "yes" and "on" are CoffeeScript aliases for "true"
+   ```
